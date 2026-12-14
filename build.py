@@ -1,210 +1,354 @@
 #!/usr/bin/env python3
-"""Generate dark & light terminal profile SVGs for github.com/anderson1950s."""
+"""Generate bespoke animated dark & light cyber-editorial hero SVGs for github.com/anderson1950s."""
 
 from pathlib import Path
 
-# ---- Edit your profile content here, then run `python3 build.py` ----
-PROMPT_TITLE = "zsh — anderson@nanjing"
-HEADER_USER = "anderson@nanjing"
+# ---- Edit your profile copy here, then run `python3 build.py` ----
+EYEBROW = "AI-NATIVE SYSTEMS  ·  NANJING"
+HEADLINE_1 = "Building systems"
+HEADLINE_2 = "that quietly work."
+SUBTITLE_1 = "Languages fade in the AI era."
+SUBTITLE_2 = "Architecture, taste, and systems endure."
 
-ASCII_LOGO = [
-    "        /\\",
-    "       /  \\",
-    "      / /\\ \\",
-    "     / /  \\ \\",
-    "    / /____\\ \\",
-    "   / /______\\ \\",
-    "  / /        \\ \\",
-    " /_/          \\_\\",
+CARDS = [
+    ("01", "AI WORKFLOWS", "Agent Orchestration", "Autonomous dev tooling", "gold"),
+    ("02", "NETWORKING", "Zero-Trust Mesh", "Smart routing & edge", "cyan"),
+    ("03", "SELF-HOSTING", "Private Cloud & Lab", "NAS, HomeLab & craft", "violet"),
 ]
 
-BADGE_TAGLINE = "AI-NATIVE · SYSTEMS"
-STATUS_TEXT = "status: building"
-
-INFO_ROWS = [
-    ("Role", "AI-Native Builder · Systems & Infra"),
-    ("Focus", "AI Workflows, Networking, Self-Hosting"),
-    ("Playground", "Zero-Trust Mesh, HomeLab, Edge Workers"),
-    ("Environment", "macOS · Linux · Tailscale · Cloudflare"),
-]
-
-PHILOSOPHY_LINES = [
-    '"Languages fade in the AI era.',
-    ' Architecture, taste, and systems endure."',
-]
-
-LINK_ROWS = [
-    ("Blog", "https://blog.julysong.com"),
-]
-# ---------------------------------------------------------------------
+FOOTER_LEFT = "macOS · Linux · Tailscale · Cloudflare"
+FOOTER_LINK = "blog.julysong.com ↗"
+# ------------------------------------------------------------------
 
 THEMES = {
     "dark": {
-        "bg": "#161b22",
-        "border": "#30363d",
-        "divider": "#21262d",
-        "title": "#6e7681",
-        "user": "#e6edf3",
-        "rule": "#3b434b",
-        "key": "#ffa657",
-        "dots": "#484f58",
-        "val": "#e6edf3",
-        "val_sub": "#c9d1d9",
-        "section": "#8b949e",
-        "quote": "#79c0ff",
-        "link": "#58a6ff",
-        "tagline": "#8b949e",
-        "status": "#3fb950",
-        "ascii": [
-            "#79c0ff", "#79c0ff",
-            "#58a6ff", "#58a6ff",
-            "#388bfd", "#388bfd",
-            "#1f6feb", "#1f6feb",
-        ],
-        "palette": ["#30363d", "#f78166", "#3fb950", "#d29922", "#58a6ff", "#bc8cff", "#39c5cf"],
+        "bg0": "#070a10",
+        "bg1": "#0d1117",
+        "bg2": "#111722",
+        "border": "#263042",
+        "grid": "#1b2432",
+        "pill_bg": "#141a24",
+        "pill_border": "#2d3748",
+        "eyebrow": "#cbd5e1",
+        "title_top": "#ffffff",
+        "title_bot": "#b8c7dc",
+        "title_accent_a": "#fbbf24",
+        "title_accent_b": "#f59e0b",
+        "title_accent_c": "#38bdf8",
+        "subtitle": "#8b9bb4",
+        "card_bg": "#0f1520",
+        "card_border": "#212b3a",
+        "card_k": "#f1f5f9",
+        "card_v": "#8b9bb4",
+        "gold": "#f5b841",
+        "cyan": "#38bdf8",
+        "violet": "#a78bfa",
+        "ring_outer": "#263449",
+        "ring_inner": "#334763",
+        "wire": "#2a3a52",
+        "wire_bright": "#38bdf8",
+        "node_bg": "#0d131f",
+        "footer": "#64748b",
+        "divider": "#1e293b",
+        "scan_opacity": "0.09",
+        "glow_opacity": "0.22",
     },
     "light": {
-        "bg": "#f6f8fa",
-        "border": "#d0d7de",
-        "divider": "#d8dee4",
-        "title": "#656d76",
-        "user": "#1f2328",
-        "rule": "#c5ccd4",
-        "key": "#bc4c00",
-        "dots": "#afb8c1",
-        "val": "#1f2328",
-        "val_sub": "#32383f",
-        "section": "#57606a",
-        "quote": "#0969da",
-        "link": "#0969da",
-        "tagline": "#57606a",
-        "status": "#1a7f37",
-        "ascii": [
-            "#0969da", "#0969da",
-            "#0550ae", "#0550ae",
-            "#033d8b", "#033d8b",
-            "#0a3069", "#0a3069",
-        ],
-        "palette": ["#d0d7de", "#cf222e", "#1a7f37", "#9a6700", "#0969da", "#8250df", "#1b7c83"],
+        "bg0": "#ffffff",
+        "bg1": "#f8fafc",
+        "bg2": "#f1f5f9",
+        "border": "#cbd5e1",
+        "grid": "#e2e8f0",
+        "pill_bg": "#ffffff",
+        "pill_border": "#cbd5e1",
+        "eyebrow": "#475569",
+        "title_top": "#0f172a",
+        "title_bot": "#334155",
+        "title_accent_a": "#b45309",
+        "title_accent_b": "#d97706",
+        "title_accent_c": "#0284c7",
+        "subtitle": "#475569",
+        "card_bg": "#ffffff",
+        "card_border": "#cbd5e1",
+        "card_k": "#0f172a",
+        "card_v": "#475569",
+        "gold": "#b45309",
+        "cyan": "#0284c7",
+        "violet": "#7c3aed",
+        "ring_outer": "#cbd5e1",
+        "ring_inner": "#94a3b8",
+        "wire": "#cbd5e1",
+        "wire_bright": "#0284c7",
+        "node_bg": "#ffffff",
+        "footer": "#64748b",
+        "divider": "#e2e8f0",
+        "scan_opacity": "0.06",
+        "glow_opacity": "0.14",
     },
 }
 
 
 def esc(text: str) -> str:
-    return (
-        text.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace(" ", "&#160;")
-    )
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def render_svg(theme_name: str) -> str:
     t = THEMES[theme_name]
 
-    ascii_nodes = []
-    # Position every non-space run explicitly by column so alignment is 100% identical across all SVG engines
-    char_w = 8.2
-    for i, line in enumerate(ASCII_LOGO):
-        y = 92 + i * 20
-        col_hex = t["ascii"][i]
-        idx = 0
-        while idx < len(line):
-            if line[idx] == " ":
-                idx += 1
-                continue
-            start = idx
-            while idx < len(line) and line[idx] != " ":
-                idx += 1
-            chunk = line[start:idx]
-            x = 64 + start * char_w
-            ascii_nodes.append(
-                f'    <text x="{x:.1f}" y="{y}" fill="{col_hex}">{esc(chunk)}</text>'
-            )
+    # 3 glowing glassmorphic Bento cards at bottom
+    card_blocks = []
+    for i, (num, title, line1, line2, color_key) in enumerate(CARDS):
+        x = 36 + i * (258 + 17)
+        acc = t[color_key]
+        card_blocks.append(f'''  <g>
+    <rect x="{x}" y="226" width="258" height="96" rx="11" fill="{t["card_bg"]}" stroke="{t["card_border"]}" stroke-width="1"/>
+    <rect x="{x + 14}" y="226.5" width="76" height="2" rx="1" fill="{acc}" opacity="0.9"/>
+    <circle cx="{x + 236}" cy="246" r="3" fill="{acc}" opacity="0.75" class="dot-blink-{i}"/>
+    <text x="{x + 18}" y="250" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="{acc}">{esc(num)} · {esc(title)}</text>
+    <text x="{x + 18}" y="280" class="sans" font-size="14.5" font-weight="600" fill="{t["card_k"]}">{esc(line1)}</text>
+    <text x="{x + 18}" y="301" class="sans" font-size="12" fill="{t["card_v"]}">{esc(line2)}</text>
+  </g>''')
 
-    palette_nodes = []
-    for i, col in enumerate(t["palette"]):
-        x = 64 + i * 20
-        palette_nodes.append(f'    <rect x="{x}" y="334" width="14" height="9" rx="2" fill="{col}"/>')
+    # Orbital hub center at (716, 118)
+    cx, cy = 716, 118
+    # 6 satellite nodes around the core
+    nodes = [
+        (618, 72, "gold"),
+        (716, 36, "cyan"),
+        (812, 74, "violet"),
+        (804, 168, "cyan"),
+        (708, 196, "gold"),
+        (620, 158, "violet"),
+    ]
 
-    # Right column rows: fixed value x=426 so values align vertically across every platform/font
-    info_nodes = []
-    for idx, (k, v) in enumerate(INFO_ROWS):
-        y = 116 + idx * 26
-        val_col = t["val"] if idx == 0 else t["val_sub"]
-        dot_x = 304 + len(k) * 8.2 + 8
-        dot_w = max(16, 418 - dot_x)
-        dot_cnt = max(2, int(dot_w // 8.2))
-        info_nodes.append(
-            f'    <text x="304" y="{y}" fill="{t["key"]}">{esc(k)}</text>\n'
-            f'    <text x="{dot_x:.1f}" y="{y}" fill="{t["dots"]}">{"." * dot_cnt}</text>\n'
-            f'    <text x="426" y="{y}" fill="{val_col}">{esc(v)}</text>'
+    # Mesh links between satellites and core
+    mesh_lines = []
+    for nx, ny, _ in nodes:
+        mesh_lines.append(
+            f'    <line x1="{cx}" y1="{cy}" x2="{nx}" y2="{ny}" stroke="{t["wire"]}" stroke-width="1" opacity="0.85"/>'
+        )
+    # Outer polygon connections
+    for idx in range(len(nodes)):
+        x1, y1, _ = nodes[idx]
+        x2, y2, _ = nodes[(idx + 1) % len(nodes)]
+        mesh_lines.append(
+            f'    <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{t["wire"]}" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>'
         )
 
-    link_nodes = []
-    for idx, (k, v) in enumerate(LINK_ROWS):
-        y = 346 + idx * 24
-        dot_x = 304 + len(k) * 8.2 + 8
-        dot_w = max(16, 418 - dot_x)
-        dot_cnt = max(2, int(dot_w // 8.2))
-        link_nodes.append(
-            f'    <text x="304" y="{y}" fill="{t["key"]}">{esc(k)}</text>\n'
-            f'    <text x="{dot_x:.1f}" y="{y}" fill="{t["dots"]}">{"." * dot_cnt}</text>\n'
-            f'    <text x="426" y="{y}" fill="{t["link"]}">{esc(v)}</text>'
+    # Satellite node visuals
+    node_circles = []
+    for idx, (nx, ny, ckey) in enumerate(nodes):
+        acc = t[ckey]
+        node_circles.append(
+            f'    <circle cx="{nx}" cy="{ny}" r="5.5" fill="{t["node_bg"]}" stroke="{acc}" stroke-width="1.3"/>\n'
+            f'    <circle cx="{nx}" cy="{ny}" r="2.2" fill="{acc}" class="dot-blink-{idx % 3}"/>'
         )
 
-    quote_nodes = []
-    for idx, line in enumerate(PHILOSOPHY_LINES):
-        y = 260 + idx * 22
-        quote_nodes.append(f'    <text x="304" y="{y}" fill="{t["quote"]}">{esc(line)}</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 374" width="880" height="374" role="img" aria-label="Anderson — Cyber Editorial Systems Profile ({theme_name})">
+  <defs>
+    <linearGradient id="bg-{theme_name}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{t["bg0"]}"/>
+      <stop offset="55%" stop-color="{t["bg1"]}"/>
+      <stop offset="100%" stop-color="{t["bg2"]}"/>
+    </linearGradient>
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" role="img" aria-label="Anderson terminal profile card ({theme_name})">
+    <linearGradient id="title-grad-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t["title_accent_a"]}"/>
+      <stop offset="55%" stop-color="{t["title_accent_b"]}"/>
+      <stop offset="100%" stop-color="{t["title_accent_c"]}"/>
+    </linearGradient>
+
+    <linearGradient id="top-beam-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t["gold"]}" stop-opacity="0"/>
+      <stop offset="30%" stop-color="{t["gold"]}" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="{t["cyan"]}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="{t["violet"]}" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="scan-grad-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t["cyan"]}" stop-opacity="{t["scan_opacity"]}"/>
+      <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="glow-gold-{theme_name}" cx="78%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="{t["gold"]}" stop-opacity="{t["glow_opacity"]}"/>
+      <stop offset="100%" stop-color="{t["gold"]}" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-cyan-{theme_name}" cx="86%" cy="46%" r="30%">
+      <stop offset="0%" stop-color="{t["cyan"]}" stop-opacity="{t["glow_opacity"]}"/>
+      <stop offset="100%" stop-color="{t["cyan"]}" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-left-{theme_name}" cx="14%" cy="18%" r="28%">
+      <stop offset="0%" stop-color="{t["violet"]}" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="{t["violet"]}" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-{theme_name}" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="{t["grid"]}" stroke-width="0.65" opacity="0.55"/>
+    </pattern>
+
+    <filter id="neon-{theme_name}" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="clip-{theme_name}">
+      <rect x="1" y="1" width="878" height="372" rx="14"/>
+    </clipPath>
+
+    <!-- Packet flight paths for animated signal pulses -->
+    <path id="pkt1-{theme_name}" d="M 618 72 L 716 118 L 812 74 L 716 36 Z"/>
+    <path id="pkt2-{theme_name}" d="M 804 168 L 716 118 L 620 158 L 708 196 Z"/>
+    <path id="pkt3-{theme_name}" d="M 716 36 L 716 118 L 708 196"/>
+  </defs>
+
   <style>
+    .sans {{
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+    }}
     .mono {{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }}
-    @keyframes pulse {{
+    @keyframes spinCW {{
+      from {{ transform: rotate(0deg); }}
+      to {{ transform: rotate(360deg); }}
+    }}
+    @keyframes spinCCW {{
+      from {{ transform: rotate(360deg); }}
+      to {{ transform: rotate(0deg); }}
+    }}
+    @keyframes pulseCore {{
+      0%, 100% {{ opacity: 1; transform: scale(1); }}
+      50% {{ opacity: 0.6; transform: scale(1.18); }}
+    }}
+    @keyframes ripple {{
+      0% {{ r: 9; opacity: 0.75; }}
+      100% {{ r: 34; opacity: 0; }}
+    }}
+    @keyframes scanSweep {{
+      0% {{ transform: translateX(-260px); }}
+      100% {{ transform: translateX(960px); }}
+    }}
+    @keyframes blink {{
       0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
+      50% {{ opacity: 0.3; }}
     }}
-    .status-dot {{
-      animation: pulse 2.6s ease-in-out infinite;
+    @keyframes flowDash {{
+      to {{ stroke-dashoffset: -48; }}
+    }}
+    .orbit-outer {{
+      transform-origin: {cx}px {cy}px;
+      animation: spinCW 28s linear infinite;
+    }}
+    .orbit-inner {{
+      transform-origin: {cx}px {cy}px;
+      animation: spinCCW 18s linear infinite;
+    }}
+    .core-pulse {{
+      transform-origin: {cx}px {cy}px;
+      animation: pulseCore 2.8s ease-in-out infinite;
+    }}
+    .core-ripple {{
+      animation: ripple 3s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }}
+    .core-ripple-delay {{
+      animation: ripple 3s cubic-bezier(0.2, 0.7, 0.3, 1) 1.5s infinite;
+    }}
+    .scanner {{
+      animation: scanSweep 7s ease-in-out infinite;
+    }}
+    .dot-blink-0 {{ animation: blink 2.6s ease-in-out infinite; }}
+    .dot-blink-1 {{ animation: blink 2.6s ease-in-out 0.8s infinite; }}
+    .dot-blink-2 {{ animation: blink 2.6s ease-in-out 1.6s infinite; }}
+    .active-wire {{
+      stroke-dasharray: 6 10;
+      animation: flowDash 2.4s linear infinite;
     }}
   </style>
 
-  <rect x="0.5" y="0.5" width="859" height="389" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <!-- Outer Frame -->
+  <rect x="0.5" y="0.5" width="879" height="373" rx="14" fill="url(#bg-{theme_name})" stroke="{t["border"]}" stroke-width="1"/>
 
-  <!-- Window controls -->
-  <circle cx="24" cy="22" r="5" fill="#ff5f56" opacity="0.88"/>
-  <circle cx="42" cy="22" r="5" fill="#ffbd2e" opacity="0.88"/>
-  <circle cx="60" cy="22" r="5" fill="#27c93f" opacity="0.88"/>
-  <text x="430" y="26" text-anchor="middle" fill="{t["title"]}" class="mono" font-size="12">{esc(PROMPT_TITLE)}</text>
-  <line x1="1" y1="42" x2="859" y2="42" stroke="{t["divider"]}" stroke-width="1"/>
+  <g clip-path="url(#clip-{theme_name})">
+    <!-- Subtle cyber blueprint grid & ambient dual aurora glows -->
+    <rect x="1" y="1" width="878" height="372" fill="url(#grid-{theme_name})"/>
+    <rect x="1" y="1" width="878" height="372" fill="url(#glow-gold-{theme_name})"/>
+    <rect x="1" y="1" width="878" height="372" fill="url(#glow-cyan-{theme_name})"/>
+    <rect x="1" y="1" width="878" height="372" fill="url(#glow-left-{theme_name})"/>
 
-  <!-- Left panel: ASCII emblem + status + palette -->
-  <g class="mono" font-size="13.5">
-{chr(10).join(ascii_nodes)}
-    <line x1="64" y1="258" x2="216" y2="258" stroke="{t["rule"]}" stroke-width="1"/>
-    <text x="64" y="286" fill="{t["tagline"]}" font-size="12">{esc(BADGE_TAGLINE)}</text>
-    <circle cx="69" cy="306" r="3.6" fill="{t["status"]}" class="status-dot"/>
-    <text x="80" y="310" fill="{t["status"]}" font-size="12">{esc(STATUS_TEXT)}</text>
-{chr(10).join(palette_nodes)}
-  </g>
+    <!-- Subtle sweeping light beam -->
+    <rect x="0" y="0" width="220" height="374" fill="url(#scan-grad-{theme_name})" class="scanner"/>
 
-  <!-- Right panel: Neofetch-inspired profile -->
-  <g class="mono" font-size="13.5">
-    <text x="304" y="84" fill="{t["user"]}" font-weight="700">{esc(HEADER_USER)}</text>
-    <line x1="446" y1="80" x2="824" y2="80" stroke="{t["rule"]}" stroke-width="1"/>
+    <!-- Top hairline glowing accent bar -->
+    <rect x="36" y="1" width="540" height="2" fill="url(#top-beam-{theme_name})"/>
 
-{chr(10).join(info_nodes)}
+    <!-- Right-side Animated Orbital Mesh Core -->
+    <g fill="none">
+      <!-- Rotating outer & inner cyber rings -->
+      <circle cx="{cx}" cy="{cy}" r="88" stroke="{t["ring_outer"]}" stroke-width="1" stroke-dasharray="14 8 3 8" class="orbit-outer"/>
+      <circle cx="{cx}" cy="{cy}" r="58" stroke="{t["ring_inner"]}" stroke-width="1" stroke-dasharray="6 6" class="orbit-inner"/>
+      <circle cx="{cx}" cy="{cy}" r="36" stroke="{t["gold"]}" stroke-width="0.7" opacity="0.35"/>
 
-    <text x="304" y="230" fill="{t["section"]}" font-weight="600">—&#160;Philosophy</text>
-    <line x1="414" y1="226" x2="824" y2="226" stroke="{t["rule"]}" stroke-width="1"/>
-{chr(10).join(quote_nodes)}
+      <!-- Mesh connections -->
+{chr(10).join(mesh_lines)}
 
-    <text x="304" y="318" fill="{t["section"]}" font-weight="600">—&#160;Links</text>
-    <line x1="374" y1="314" x2="824" y2="314" stroke="{t["rule"]}" stroke-width="1"/>
-{chr(10).join(link_nodes)}
+      <!-- Animated flowing signal tracks -->
+      <path d="M 618 72 L 716 118 L 812 74" stroke="{t["gold"]}" stroke-width="1.2" opacity="0.65" class="active-wire"/>
+      <path d="M 620 158 L 716 118 L 804 168" stroke="{t["cyan"]}" stroke-width="1.2" opacity="0.65" class="active-wire"/>
+
+      <!-- Satellite nodes -->
+{chr(10).join(node_circles)}
+
+      <!-- Traveling glowing data packets (SMIL animateMotion) -->
+      <circle r="3.2" fill="{t["gold"]}" filter="url(#neon-{theme_name})">
+        <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#pkt1-{theme_name}"/>
+        </animateMotion>
+      </circle>
+      <circle r="3.0" fill="{t["cyan"]}" filter="url(#neon-{theme_name})">
+        <animateMotion dur="5.0s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#pkt2-{theme_name}"/>
+        </animateMotion>
+      </circle>
+      <circle r="2.6" fill="{t["violet"]}" filter="url(#neon-{theme_name})">
+        <animateMotion dur="3.4s" repeatCount="indefinite">
+          <mpath href="#pkt3-{theme_name}"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Central breathing core + dual ripples -->
+      <circle cx="{cx}" cy="{cy}" r="9" stroke="{t["gold"]}" stroke-width="1.2" class="core-ripple"/>
+      <circle cx="{cx}" cy="{cy}" r="9" stroke="{t["cyan"]}" stroke-width="1" class="core-ripple-delay"/>
+      <circle cx="{cx}" cy="{cy}" r="14" fill="{t["node_bg"]}" stroke="{t["gold"]}" stroke-width="1.5"/>
+      <circle cx="{cx}" cy="{cy}" r="5.5" fill="{t["gold"]}" filter="url(#neon-{theme_name})" class="core-pulse"/>
+    </g>
+
+    <!-- Left Editorial Hero Typography -->
+    <g>
+      <rect x="36" y="34" width="236" height="26" rx="13" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
+      <circle cx="51" cy="47" r="3.6" fill="{t["gold"]}" filter="url(#neon-{theme_name})" class="dot-blink-0"/>
+      <text x="64" y="51" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{t["eyebrow"]}">{esc(EYEBROW)}</text>
+
+      <text x="36" y="106" class="sans" font-size="35" font-weight="800" letter-spacing="-1.0" fill="{t["title_top"]}">{esc(HEADLINE_1)}</text>
+      <text x="36" y="146" class="sans" font-size="35" font-weight="800" letter-spacing="-1.0" fill="url(#title-grad-{theme_name})">{esc(HEADLINE_2)}</text>
+
+      <text x="36" y="178" class="sans" font-size="13.5" fill="{t["subtitle"]}">{esc(SUBTITLE_1)}</text>
+      <text x="36" y="198" class="sans" font-size="13.5" fill="{t["subtitle"]}">{esc(SUBTITLE_2)}</text>
+    </g>
+
+    <!-- Three Glowing Bento Cards -->
+{chr(10).join(card_blocks)}
+
+    <!-- Bottom Status Strip -->
+    <line x1="36" y1="340" x2="844" y2="340" stroke="{t["divider"]}" stroke-width="1"/>
+    <text x="36" y="359" class="mono" font-size="11" fill="{t["footer"]}">{esc(FOOTER_LEFT)}</text>
+    <text x="844" y="359" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="{t["gold"]}">{esc(FOOTER_LINK)}</text>
   </g>
 </svg>
 '''
@@ -215,7 +359,7 @@ def main() -> None:
     assets = root / "assets"
     assets.mkdir(exist_ok=True)
     for theme in ("dark", "light"):
-        out = assets / f"terminal-{theme}.svg"
+        out = assets / f"hero-{theme}.svg"
         out.write_text(render_svg(theme), encoding="utf-8")
         print(f"wrote {out}")
 

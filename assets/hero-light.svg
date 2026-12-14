@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 374" width="880" height="374" role="img" aria-label="Anderson — Cyber Editorial Systems Profile (light)">
+  <defs>
+    <linearGradient id="bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+
+    <linearGradient id="title-grad-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="55%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <linearGradient id="top-beam-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#b45309" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#0284c7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="scan-grad-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="glow-gold-light" cx="78%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-cyan-light" cx="86%" cy="46%" r="30%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-left-light" cx="14%" cy="18%" r="28%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-light" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e2e8f0" stroke-width="0.65" opacity="0.55"/>
+    </pattern>
+
+    <filter id="neon-light" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="clip-light">
+      <rect x="1" y="1" width="878" height="372" rx="14"/>
+    </clipPath>
+
+    <!-- Packet flight paths for animated signal pulses -->
+    <path id="pkt1-light" d="M 618 72 L 716 118 L 812 74 L 716 36 Z"/>
+    <path id="pkt2-light" d="M 804 168 L 716 118 L 620 158 L 708 196 Z"/>
+    <path id="pkt3-light" d="M 716 36 L 716 118 L 708 196"/>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseCore {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.18); }
+    }
+    @keyframes ripple {
+      0% { r: 9; opacity: 0.75; }
+      100% { r: 34; opacity: 0; }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateX(-260px); }
+      100% { transform: translateX(960px); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes flowDash {
+      to { stroke-dashoffset: -48; }
+    }
+    .orbit-outer {
+      transform-origin: 716px 118px;
+      animation: spinCW 28s linear infinite;
+    }
+    .orbit-inner {
+      transform-origin: 716px 118px;
+      animation: spinCCW 18s linear infinite;
+    }
+    .core-pulse {
+      transform-origin: 716px 118px;
+      animation: pulseCore 2.8s ease-in-out infinite;
+    }
+    .core-ripple {
+      animation: ripple 3s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+    }
+    .core-ripple-delay {
+      animation: ripple 3s cubic-bezier(0.2, 0.7, 0.3, 1) 1.5s infinite;
+    }
+    .scanner {
+      animation: scanSweep 7s ease-in-out infinite;
+    }
+    .dot-blink-0 { animation: blink 2.6s ease-in-out infinite; }
+    .dot-blink-1 { animation: blink 2.6s ease-in-out 0.8s infinite; }
+    .dot-blink-2 { animation: blink 2.6s ease-in-out 1.6s infinite; }
+    .active-wire {
+      stroke-dasharray: 6 10;
+      animation: flowDash 2.4s linear infinite;
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="0.5" y="0.5" width="879" height="373" rx="14" fill="url(#bg-light)" stroke="#cbd5e1" stroke-width="1"/>
+
+  <g clip-path="url(#clip-light)">
+    <!-- Subtle cyber blueprint grid & ambient dual aurora glows -->
+    <rect x="1" y="1" width="878" height="372" fill="url(#grid-light)"/>
+    <rect x="1" y="1" width="878" height="372" fill="url(#glow-gold-light)"/>
+    <rect x="1" y="1" width="878" height="372" fill="url(#glow-cyan-light)"/>
+    <rect x="1" y="1" width="878" height="372" fill="url(#glow-left-light)"/>
+
+    <!-- Subtle sweeping light beam -->
+    <rect x="0" y="0" width="220" height="374" fill="url(#scan-grad-light)" class="scanner"/>
+
+    <!-- Top hairline glowing accent bar -->
+    <rect x="36" y="1" width="540" height="2" fill="url(#top-beam-light)"/>
+
+    <!-- Right-side Animated Orbital Mesh Core -->
+    <g fill="none">
+      <!-- Rotating outer & inner cyber rings -->
+      <circle cx="716" cy="118" r="88" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="14 8 3 8" class="orbit-outer"/>
+      <circle cx="716" cy="118" r="58" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 6" class="orbit-inner"/>
+      <circle cx="716" cy="118" r="36" stroke="#b45309" stroke-width="0.7" opacity="0.35"/>
+
+      <!-- Mesh connections -->
+    <line x1="716" y1="118" x2="618" y2="72" stroke="#cbd5e1" stroke-width="1" opacity="0.85"/>
+    <line x1="716" y1="118" x2="716" y2="36" stroke="#cbd5e1" stroke-width="1" opacity="0.85"/>
+    <line x1="716" y1="118" x2="812" y2="74" stroke="#cbd5e1" stroke-width="1" opacity="0.85"/>
+    <line x1="716" y1="118" x2="804" y2="168" stroke="#cbd5e1" stroke-width="1" opacity="0.85"/>
+    <line x1="716" y1="118" x2="708" y2="196" stroke="#cbd5e1" stroke-width="1" opacity="0.85"/>
+    <line x1="716" y1="118" x2="620" y2="158" stroke="#cbd5e1" stroke-width="1" opacity="0.85"/>
+    <line x1="618" y1="72" x2="716" y2="36" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+    <line x1="716" y1="36" x2="812" y2="74" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+    <line x1="812" y1="74" x2="804" y2="168" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+    <line x1="804" y1="168" x2="708" y2="196" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+    <line x1="708" y1="196" x2="620" y2="158" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+    <line x1="620" y1="158" x2="618" y2="72" stroke="#cbd5e1" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.75"/>
+
+      <!-- Animated flowing signal tracks -->
+      <path d="M 618 72 L 716 118 L 812 74" stroke="#b45309" stroke-width="1.2" opacity="0.65" class="active-wire"/>
+      <path d="M 620 158 L 716 118 L 804 168" stroke="#0284c7" stroke-width="1.2" opacity="0.65" class="active-wire"/>
+
+      <!-- Satellite nodes -->
+    <circle cx="618" cy="72" r="5.5" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <circle cx="618" cy="72" r="2.2" fill="#b45309" class="dot-blink-0"/>
+    <circle cx="716" cy="36" r="5.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    <circle cx="716" cy="36" r="2.2" fill="#0284c7" class="dot-blink-1"/>
+    <circle cx="812" cy="74" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+    <circle cx="812" cy="74" r="2.2" fill="#7c3aed" class="dot-blink-2"/>
+    <circle cx="804" cy="168" r="5.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    <circle cx="804" cy="168" r="2.2" fill="#0284c7" class="dot-blink-0"/>
+    <circle cx="708" cy="196" r="5.5" fill="#ffffff" stroke="#b45309" stroke-width="1.3"/>
+    <circle cx="708" cy="196" r="2.2" fill="#b45309" class="dot-blink-1"/>
+    <circle cx="620" cy="158" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+    <circle cx="620" cy="158" r="2.2" fill="#7c3aed" class="dot-blink-2"/>
+
+      <!-- Traveling glowing data packets (SMIL animateMotion) -->
+      <circle r="3.2" fill="#b45309" filter="url(#neon-light)">
+        <animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#pkt1-light"/>
+        </animateMotion>
+      </circle>
+      <circle r="3.0" fill="#0284c7" filter="url(#neon-light)">
+        <animateMotion dur="5.0s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#pkt2-light"/>
+        </animateMotion>
+      </circle>
+      <circle r="2.6" fill="#7c3aed" filter="url(#neon-light)">
+        <animateMotion dur="3.4s" repeatCount="indefinite">
+          <mpath href="#pkt3-light"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Central breathing core + dual ripples -->
+      <circle cx="716" cy="118" r="9" stroke="#b45309" stroke-width="1.2" class="core-ripple"/>
+      <circle cx="716" cy="118" r="9" stroke="#0284c7" stroke-width="1" class="core-ripple-delay"/>
+      <circle cx="716" cy="118" r="14" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+      <circle cx="716" cy="118" r="5.5" fill="#b45309" filter="url(#neon-light)" class="core-pulse"/>
+    </g>
+
+    <!-- Left Editorial Hero Typography -->
+    <g>
+      <rect x="36" y="34" width="236" height="26" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+      <circle cx="51" cy="47" r="3.6" fill="#b45309" filter="url(#neon-light)" class="dot-blink-0"/>
+      <text x="64" y="51" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#475569">AI-NATIVE SYSTEMS  ·  NANJING</text>
+
+      <text x="36" y="106" class="sans" font-size="35" font-weight="800" letter-spacing="-1.0" fill="#0f172a">Building systems</text>
+      <text x="36" y="146" class="sans" font-size="35" font-weight="800" letter-spacing="-1.0" fill="url(#title-grad-light)">that quietly work.</text>
+
+      <text x="36" y="178" class="sans" font-size="13.5" fill="#475569">Languages fade in the AI era.</text>
+      <text x="36" y="198" class="sans" font-size="13.5" fill="#475569">Architecture, taste, and systems endure.</text>
+    </g>
+
+    <!-- Three Glowing Bento Cards -->
+  <g>
+    <rect x="36" y="226" width="258" height="96" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="50" y="226.5" width="76" height="2" rx="1" fill="#b45309" opacity="0.9"/>
+    <circle cx="272" cy="246" r="3" fill="#b45309" opacity="0.75" class="dot-blink-0"/>
+    <text x="54" y="250" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#b45309">01 · AI WORKFLOWS</text>
+    <text x="54" y="280" class="sans" font-size="14.5" font-weight="600" fill="#0f172a">Agent Orchestration</text>
+    <text x="54" y="301" class="sans" font-size="12" fill="#475569">Autonomous dev tooling</text>
+  </g>
+  <g>
+    <rect x="311" y="226" width="258" height="96" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="325" y="226.5" width="76" height="2" rx="1" fill="#0284c7" opacity="0.9"/>
+    <circle cx="547" cy="246" r="3" fill="#0284c7" opacity="0.75" class="dot-blink-1"/>
+    <text x="329" y="250" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#0284c7">02 · NETWORKING</text>
+    <text x="329" y="280" class="sans" font-size="14.5" font-weight="600" fill="#0f172a">Zero-Trust Mesh</text>
+    <text x="329" y="301" class="sans" font-size="12" fill="#475569">Smart routing &amp; edge</text>
+  </g>
+  <g>
+    <rect x="586" y="226" width="258" height="96" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="600" y="226.5" width="76" height="2" rx="1" fill="#7c3aed" opacity="0.9"/>
+    <circle cx="822" cy="246" r="3" fill="#7c3aed" opacity="0.75" class="dot-blink-2"/>
+    <text x="604" y="250" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#7c3aed">03 · SELF-HOSTING</text>
+    <text x="604" y="280" class="sans" font-size="14.5" font-weight="600" fill="#0f172a">Private Cloud &amp; Lab</text>
+    <text x="604" y="301" class="sans" font-size="12" fill="#475569">NAS, HomeLab &amp; craft</text>
+  </g>
+
+    <!-- Bottom Status Strip -->
+    <line x1="36" y1="340" x2="844" y2="340" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="36" y="359" class="mono" font-size="11" fill="#64748b">macOS · Linux · Tailscale · Cloudflare</text>
+    <text x="844" y="359" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#b45309">blog.julysong.com ↗</text>
+  </g>
+</svg>
