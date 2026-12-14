@@ -49,8 +49,8 @@
     <rect x="28" y="28" width="824" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
     <rect x="28.5" y="42" width="3" height="66" rx="1.5" fill="#b45309"/>
     <text x="48" y="62" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#b45309">LAYER 01</text>
-    <text x="48" y="84" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">AI &amp;</text>
-    <text x="48" y="102" class="sans" font-size="11.5" fill="#475569">AGENT CONTROL PLANE</text>
+    <text x="48" y="84" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">AI &amp; AGENT</text>
+    <text x="48" y="102" class="sans" font-size="11.5" fill="#475569">CONTROL PLANE</text>
     <rect x="228" y="46" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
     <circle cx="242" cy="64" r="2.6" fill="#b45309" class="bp-blink-0"/>
     <text x="252" y="68" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Multi-Agent Loops</text>
@@ -68,8 +68,8 @@
     <rect x="28" y="148" width="824" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
     <rect x="28.5" y="162" width="3" height="66" rx="1.5" fill="#0284c7"/>
     <text x="48" y="182" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#0284c7">LAYER 02</text>
-    <text x="48" y="204" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">ZERO-TRUST NETWORK</text>
-    <text x="48" y="222" class="sans" font-size="11.5" fill="#475569">FABRIC</text>
+    <text x="48" y="204" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">ZERO-TRUST</text>
+    <text x="48" y="222" class="sans" font-size="11.5" fill="#475569">NETWORK FABRIC</text>
     <rect x="228" y="166" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
     <circle cx="242" cy="184" r="2.6" fill="#0284c7" class="bp-blink-1"/>
     <text x="252" y="188" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Smart Policy Routing</text>

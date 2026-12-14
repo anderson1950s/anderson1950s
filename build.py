@@ -315,7 +315,7 @@ def render_blueprint(theme_name: str) -> str:
     t = THEMES[theme_name]
     layers = [
         (
-            28, "LAYER 01", "AI & AGENT CONTROL PLANE", "gold",
+            28, "LAYER 01", "AI & AGENT", "CONTROL PLANE", "gold",
             [
                 ("Multi-Agent Loops", "Task orchestration & workers"),
                 ("Skills & MCP", "Modular domain toolchains"),
@@ -323,7 +323,7 @@ def render_blueprint(theme_name: str) -> str:
             ],
         ),
         (
-            148, "LAYER 02", "ZERO-TRUST NETWORK FABRIC", "cyan",
+            148, "LAYER 02", "ZERO-TRUST", "NETWORK FABRIC", "cyan",
             [
                 ("Smart Policy Routing", "Decoupled Surge & DNS rules"),
                 ("Private Mesh & DERP", "Tailscale encrypted tunnels"),
@@ -331,7 +331,7 @@ def render_blueprint(theme_name: str) -> str:
             ],
         ),
         (
-            268, "LAYER 03", "PERSONAL CLOUD & HARDWARE LAB", "violet",
+            268, "LAYER 03", "PERSONAL CLOUD", "& HARDWARE LAB", "violet",
             [
                 ("Hardened NAS", "Firewall-locked private storage"),
                 ("Edge Hardware Craft", "Kindle e-ink & Android TV UI"),
@@ -341,7 +341,7 @@ def render_blueprint(theme_name: str) -> str:
     ]
 
     layer_svg = []
-    for idx, (y, code, title, ckey, boxes) in enumerate(layers):
+    for idx, (y, code, title_top, title_sub, ckey, boxes) in enumerate(layers):
         acc = t[ckey]
         inner = []
         for b_idx, (b_title, b_sub) in enumerate(boxes):
@@ -355,8 +355,8 @@ def render_blueprint(theme_name: str) -> str:
     <rect x="28" y="{y}" width="824" height="94" rx="12" fill="{t["card_bg"]}" stroke="{t["card_border"]}" stroke-width="1"/>
     <rect x="28.5" y="{y + 14}" width="3" height="66" rx="1.5" fill="{acc}"/>
     <text x="48" y="{y + 34}" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="{acc}">{esc(code)}</text>
-    <text x="48" y="{y + 56}" class="sans" font-size="13.5" font-weight="700" fill="{t["card_k"]}">{esc(title.split(" ")[0])} {esc(title.split(" ")[1])}</text>
-    <text x="48" y="{y + 74}" class="sans" font-size="11.5" fill="{t["card_v"]}">{esc(" ".join(title.split(" ")[2:]))}</text>
+    <text x="48" y="{y + 56}" class="sans" font-size="13.5" font-weight="700" fill="{t["card_k"]}">{esc(title_top)}</text>
+    <text x="48" y="{y + 74}" class="sans" font-size="11.5" fill="{t["card_v"]}">{esc(title_sub)}</text>
 {chr(10).join(inner)}
   </g>''')
 
