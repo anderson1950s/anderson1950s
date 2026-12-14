@@ -18,49 +18,6 @@ HERO_CARDS = [
 
 FOOTER_LEFT = "macOS · Linux · Tailscale · Cloudflare"
 FOOTER_LINK = "blog.julysong.com ↗"
-
-PROJECT_CARDS = [
-    {
-        "slug": "claudecode-ink-hud",
-        "tag": "HARDWARE · AI HUD",
-        "title": "claudecode-ink-hud",
-        "desc1": "Turns a jailbroken Kindle Paperwhite into a",
-        "desc2": "fullscreen e-ink Claude Code usage & cost HUD.",
-        "pills": ["Kindle E-Ink", "Claude Code", "TypeScript"],
-        "accent": "gold",
-        "icon": "hud",
-    },
-    {
-        "slug": "fullpage-shot",
-        "tag": "BROWSER · PRODUCTIVITY",
-        "title": "fullpage-shot",
-        "desc1": "Full-page scrolling screenshots with interactive",
-        "desc2": "cropping — export Word / PDF / PNG 100% locally.",
-        "pills": ["Chrome MV3", "Local-First", "Export"],
-        "accent": "cyan",
-        "icon": "shot",
-    },
-    {
-        "slug": "zsh-shift-select",
-        "tag": "TERMINAL · DX",
-        "title": "zsh-shift-select",
-        "desc1": "Bring editor-style Shift+Arrow text selection",
-        "desc2": "and automatic clipboard sync right into Zsh.",
-        "pills": ["Zsh Plugin", "Ghostty", "Keybindings"],
-        "accent": "violet",
-        "icon": "zsh",
-    },
-    {
-        "slug": "ssh-lucy",
-        "tag": "INFRA · CLI",
-        "title": "ssh-lucy",
-        "desc1": "Lightweight interactive SSH session launcher",
-        "desc2": "for fast, frictionless terminal server access.",
-        "pills": ["SSH", "Shell CLI", "DevOps"],
-        "accent": "emerald",
-        "icon": "ssh",
-    },
-]
 # ================================================================
 
 THEMES = {
@@ -429,89 +386,15 @@ def render_blueprint(theme_name: str) -> str:
 '''
 
 
-def render_project_card(proj: dict, theme_name: str) -> str:
-    """Module 3: High-craft clickable project showcase card (430x172)."""
-    t = THEMES[theme_name]
-    acc = t[proj["accent"]]
-    slug = proj["slug"]
-
-    # Mini vector icon per project (top-right corner)
-    icon_paths = {
-        "hud": f'<rect x="372" y="22" width="32" height="38" rx="4" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-               f'<line x1="378" y1="31" x2="398" y2="31" stroke="{acc}" stroke-width="1.4"/>'
-               f'<rect x="378" y="37" width="9" height="14" rx="1.5" fill="{acc}" opacity="0.35"/>'
-               f'<rect x="390" y="42" width="8" height="9" rx="1.5" fill="{acc}" opacity="0.8"/>',
-        "shot": f'<rect x="368" y="24" width="36" height="28" rx="4" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-                f'<path d="M 374 33 L 374 30 L 378 30 M 398 30 L 398 33 M 398 44 L 398 46 L 394 46 M 374 44 L 374 46 L 378 46" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-                f'<circle cx="386" cy="38" r="4" fill="{acc}" opacity="0.75"/>',
-        "zsh": f'<rect x="368" y="24" width="36" height="28" rx="4" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-               f'<path d="M 375 34 L 381 38 L 375 42" fill="none" stroke="{acc}" stroke-width="1.6" stroke-linecap="round"/>'
-               f'<rect x="385" y="34" width="12" height="8" rx="1.5" fill="{acc}" opacity="0.45"/>',
-        "ssh": f'<circle cx="376" cy="38" r="5" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-               f'<circle cx="398" cy="30" r="4" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-               f'<circle cx="398" cy="46" r="4" fill="none" stroke="{acc}" stroke-width="1.5"/>'
-               f'<line x1="381" y1="36" x2="394" y2="31" stroke="{acc}" stroke-width="1.3"/>'
-               f'<line x1="381" y1="40" x2="394" y2="45" stroke="{acc}" stroke-width="1.3"/>',
-    }
-
-    # Pills
-    pill_nodes = []
-    px = 22
-    for pill in proj["pills"]:
-        pw = len(pill) * 6.8 + 18
-        pill_nodes.append(
-            f'  <rect x="{px:.0f}" y="128" width="{pw:.0f}" height="22" rx="6" fill="{t["tag_bg"]}" stroke="{t["card_border"]}" stroke-width="0.9"/>\n'
-            f'  <text x="{px + pw/2:.1f}" y="142.5" text-anchor="middle" class="mono" font-size="10" fill="{t["tag_text"]}">{esc(pill)}</text>'
-        )
-        px += pw + 8
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 172" width="430" height="172" role="img" aria-label="{esc(proj["title"])} ({theme_name})">
-  <defs>
-    <linearGradient id="cbg-{slug}-{theme_name}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t["bg1"]}"/>
-      <stop offset="100%" stop-color="{t["bg2"]}"/>
-    </linearGradient>
-    <radialGradient id="cglow-{slug}-{theme_name}" cx="92%" cy="18%" r="45%">
-      <stop offset="0%" stop-color="{acc}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="{acc}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
-  </style>
-
-  <rect x="0.5" y="0.5" width="429" height="171" rx="12" fill="url(#cbg-{slug}-{theme_name})" stroke="{t["card_border"]}" stroke-width="1"/>
-  <rect x="1" y="1" width="428" height="170" rx="11.5" fill="url(#cglow-{slug}-{theme_name})"/>
-  <rect x="22" y="1" width="110" height="2" rx="1" fill="{acc}" opacity="0.95"/>
-
-  <text x="22" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="1.3" fill="{acc}">{esc(proj["tag"])}</text>
-  <text x="22" y="60" class="sans" font-size="19" font-weight="700" letter-spacing="-0.3" fill="{t["card_k"]}">{esc(proj["title"])}</text>
-  <text x="22" y="87" class="sans" font-size="12.5" fill="{t["card_v"]}">{esc(proj["desc1"])}</text>
-  <text x="22" y="106" class="sans" font-size="12.5" fill="{t["card_v"]}">{esc(proj["desc2"])}</text>
-
-  {icon_paths[proj["icon"]]}
-
-{chr(10).join(pill_nodes)}
-  <text x="406" y="143" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="{acc}">↗</text>
-</svg>
-'''
-
-
 def main() -> None:
     root = Path(__file__).resolve().parent
     assets = root / "assets"
-    cards_dir = assets / "cards"
-    cards_dir.mkdir(parents=True, exist_ok=True)
+    assets.mkdir(parents=True, exist_ok=True)
 
     for theme in ("dark", "light"):
         (assets / f"hero-{theme}.svg").write_text(render_hero(theme), encoding="utf-8")
         (assets / f"blueprint-{theme}.svg").write_text(render_blueprint(theme), encoding="utf-8")
-        for proj in PROJECT_CARDS:
-            (cards_dir / f'{proj["slug"]}-{theme}.svg').write_text(
-                render_project_card(proj, theme), encoding="utf-8"
-            )
-    print("Generated hero, blueprint, and 4 project cards (dark & light).")
+    print("Generated hero and blueprint SVGs (dark & light).")
 
 
 if __name__ == "__main__":
