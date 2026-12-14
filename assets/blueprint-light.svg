@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="Systems Architecture Blueprint (light)">
+  <defs>
+    <linearGradient id="bp-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <pattern id="bp-grid-light" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#e2e8f0" opacity="0.85"/>
+    </pattern>
+    <filter id="bp-glow-light" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Vertical data bus paths connecting Layer 1 -> Layer 2 -> Layer 3 -->
+    <path id="bus-1-light" d="M 324 122 L 324 148 M 324 242 L 324 268"/>
+    <path id="bus-down-a-light" d="M 324 104 L 324 286"/>
+    <path id="bus-down-b-light" d="M 530 104 L 530 286"/>
+    <path id="bus-up-c-light" d="M 736 286 L 736 104"/>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    @keyframes bpBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes bpDash { to { stroke-dashoffset: -24; } }
+    .bp-blink-0 { animation: bpBlink 2.4s ease-in-out infinite; }
+    .bp-blink-1 { animation: bpBlink 2.4s ease-in-out 0.8s infinite; }
+    .bp-blink-2 { animation: bpBlink 2.4s ease-in-out 1.6s infinite; }
+    .bp-bus { stroke-dasharray: 4 4; animation: bpDash 1.4s linear infinite; }
+    .bp-bus-rev { stroke-dasharray: 4 4; animation: bpDash 1.4s linear infinite reverse; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="879" height="389" rx="14" fill="url(#bp-bg-light)" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="1" y="1" width="878" height="388" rx="13.5" fill="url(#bp-grid-light)"/>
+
+  <!-- Animated vertical conduits between layers -->
+  <g fill="none">
+    <line x1="324" y1="122" x2="324" y2="148" stroke="#b45309" stroke-width="1.5" class="bp-bus"/>
+    <line x1="530" y1="122" x2="530" y2="148" stroke="#0284c7" stroke-width="1.5" class="bp-bus"/>
+    <line x1="736" y1="122" x2="736" y2="148" stroke="#059669" stroke-width="1.5" class="bp-bus-rev"/>
+
+    <line x1="324" y1="242" x2="324" y2="268" stroke="#0284c7" stroke-width="1.5" class="bp-bus"/>
+    <line x1="530" y1="242" x2="530" y2="268" stroke="#7c3aed" stroke-width="1.5" class="bp-bus"/>
+    <line x1="736" y1="242" x2="736" y2="268" stroke="#059669" stroke-width="1.5" class="bp-bus-rev"/>
+  </g>
+
+  <!-- Three Architecture Layers -->
+  <g>
+    <rect x="28" y="28" width="824" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="28.5" y="42" width="3" height="66" rx="1.5" fill="#b45309"/>
+    <text x="48" y="62" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#b45309">LAYER 01</text>
+    <text x="48" y="84" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">AI &amp;</text>
+    <text x="48" y="102" class="sans" font-size="11.5" fill="#475569">AGENT CONTROL PLANE</text>
+    <rect x="228" y="46" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="242" cy="64" r="2.6" fill="#b45309" class="bp-blink-0"/>
+    <text x="252" y="68" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Multi-Agent Loops</text>
+    <text x="242" y="89" class="sans" font-size="11" fill="#475569">Task orchestration &amp; workers</text>
+    <rect x="434" y="46" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="448" cy="64" r="2.6" fill="#b45309" class="bp-blink-1"/>
+    <text x="458" y="68" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Skills &amp; MCP</text>
+    <text x="448" y="89" class="sans" font-size="11" fill="#475569">Modular domain toolchains</text>
+    <rect x="640" y="46" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="654" cy="64" r="2.6" fill="#b45309" class="bp-blink-2"/>
+    <text x="664" y="68" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Automated Pipelines</text>
+    <text x="654" y="89" class="sans" font-size="11" fill="#475569">Scheduled audits &amp; syncs</text>
+  </g>
+  <g>
+    <rect x="28" y="148" width="824" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="28.5" y="162" width="3" height="66" rx="1.5" fill="#0284c7"/>
+    <text x="48" y="182" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#0284c7">LAYER 02</text>
+    <text x="48" y="204" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">ZERO-TRUST NETWORK</text>
+    <text x="48" y="222" class="sans" font-size="11.5" fill="#475569">FABRIC</text>
+    <rect x="228" y="166" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="242" cy="184" r="2.6" fill="#0284c7" class="bp-blink-1"/>
+    <text x="252" y="188" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Smart Policy Routing</text>
+    <text x="242" y="209" class="sans" font-size="11" fill="#475569">Decoupled Surge &amp; DNS rules</text>
+    <rect x="434" y="166" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="448" cy="184" r="2.6" fill="#0284c7" class="bp-blink-2"/>
+    <text x="458" y="188" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Private Mesh &amp; DERP</text>
+    <text x="448" y="209" class="sans" font-size="11" fill="#475569">Tailscale encrypted tunnels</text>
+    <rect x="640" y="166" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="654" cy="184" r="2.6" fill="#0284c7" class="bp-blink-0"/>
+    <text x="664" y="188" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Edge Distribution</text>
+    <text x="654" y="209" class="sans" font-size="11" fill="#475569">Cloudflare Workers, KV &amp; D1</text>
+  </g>
+  <g>
+    <rect x="28" y="268" width="824" height="94" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="28.5" y="282" width="3" height="66" rx="1.5" fill="#7c3aed"/>
+    <text x="48" y="302" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#7c3aed">LAYER 03</text>
+    <text x="48" y="324" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">PERSONAL CLOUD</text>
+    <text x="48" y="342" class="sans" font-size="11.5" fill="#475569">&amp; HARDWARE LAB</text>
+    <rect x="228" y="286" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="242" cy="304" r="2.6" fill="#7c3aed" class="bp-blink-2"/>
+    <text x="252" y="308" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Hardened NAS</text>
+    <text x="242" y="329" class="sans" font-size="11" fill="#475569">Firewall-locked private storage</text>
+    <rect x="434" y="286" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="448" cy="304" r="2.6" fill="#7c3aed" class="bp-blink-0"/>
+    <text x="458" y="308" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Edge Hardware Craft</text>
+    <text x="448" y="329" class="sans" font-size="11" fill="#475569">Kindle e-ink &amp; Android TV UI</text>
+    <rect x="640" y="286" width="192" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="654" cy="304" r="2.6" fill="#7c3aed" class="bp-blink-1"/>
+    <text x="664" y="308" class="sans" font-size="12.5" font-weight="600" fill="#0f172a">Observability</text>
+    <text x="654" y="329" class="sans" font-size="11" fill="#475569">Global probes &amp; budget guards</text>
+  </g>
+
+  <!-- Glowing telemetry packets traveling across conduits -->
+  <circle r="3" fill="#b45309" filter="url(#bp-glow-light)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 324 122 L 324 148"/>
+  </circle>
+  <circle r="3" fill="#0284c7" filter="url(#bp-glow-light)">
+    <animateMotion dur="2.8s" begin="0.9s" repeatCount="indefinite" path="M 530 122 L 530 148"/>
+  </circle>
+  <circle r="3" fill="#7c3aed" filter="url(#bp-glow-light)">
+    <animateMotion dur="2.8s" begin="0.4s" repeatCount="indefinite" path="M 530 242 L 530 268"/>
+  </circle>
+  <circle r="3" fill="#059669" filter="url(#bp-glow-light)">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 736 268 L 736 242"/>
+  </circle>
+  <circle r="3" fill="#059669" filter="url(#bp-glow-light)">
+    <animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M 736 148 L 736 122"/>
+  </circle>
+</svg>
