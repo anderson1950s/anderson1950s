@@ -331,7 +331,7 @@ def render_svg(theme_name: str) -> str:
 
     <!-- Left Editorial Hero Typography -->
     <g>
-      <rect x="36" y="34" width="236" height="26" rx="13" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
+      <rect x="36" y="34" width="256" height="26" rx="13" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>
       <circle cx="51" cy="47" r="3.6" fill="{t["gold"]}" filter="url(#neon-{theme_name})" class="dot-blink-0"/>
       <text x="64" y="51" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="{t["eyebrow"]}">{esc(EYEBROW)}</text>
 
